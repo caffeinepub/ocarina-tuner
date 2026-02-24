@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        
+        /* Musical tuning colors */
+        --tuning-flat: 0.65 0.25 25;
+        --tuning-intune: 0.75 0.20 145;
+        --tuning-sharp: 0.65 0.20 250;
+        
+        /* Base colors - warm, musical theme */
+        --background: 0.98 0.01 85;
+        --foreground: 0.15 0.02 280;
+        --card: 1 0 0;
+        --card-foreground: 0.15 0.02 280;
+        --popover: 1 0 0;
+        --popover-foreground: 0.15 0.02 280;
+        
+        /* Primary - deep purple for musical elegance */
+        --primary: 0.45 0.18 280;
+        --primary-foreground: 0.98 0.01 85;
+        
+        /* Secondary - soft amber */
+        --secondary: 0.92 0.03 85;
+        --secondary-foreground: 0.25 0.05 280;
+        
+        /* Muted - light gray with warmth */
+        --muted: 0.95 0.01 85;
+        --muted-foreground: 0.50 0.02 280;
+        
+        /* Accent - vibrant teal */
+        --accent: 0.88 0.08 180;
+        --accent-foreground: 0.25 0.05 280;
+        
+        /* Destructive - warm red */
+        --destructive: 0.55 0.22 25;
+        --destructive-foreground: 0.98 0.01 85;
+        
+        /* Borders and inputs */
+        --border: 0.88 0.02 280;
+        --input: 0.88 0.02 280;
+        --ring: 0.45 0.18 280;
+        
+        /* Chart colors */
+        --chart-1: 0.65 0.20 250;
+        --chart-2: 0.60 0.15 180;
+        --chart-3: 0.75 0.20 145;
+        --chart-4: 0.70 0.18 85;
+        --chart-5: 0.65 0.25 25;
+    }
+
+    .dark {
+        /* Musical tuning colors - same in dark mode */
+        --tuning-flat: 0.65 0.25 25;
+        --tuning-intune: 0.75 0.20 145;
+        --tuning-sharp: 0.65 0.20 250;
+        
+        /* Base colors - dark, rich theme */
+        --background: 0.12 0.02 280;
+        --foreground: 0.95 0.01 85;
+        --card: 0.18 0.02 280;
+        --card-foreground: 0.95 0.01 85;
+        --popover: 0.15 0.02 280;
+        --popover-foreground: 0.95 0.01 85;
+        
+        /* Primary - bright purple */
+        --primary: 0.70 0.20 280;
+        --primary-foreground: 0.12 0.02 280;
+        
+        /* Secondary - muted purple */
+        --secondary: 0.25 0.05 280;
+        --secondary-foreground: 0.95 0.01 85;
+        
+        /* Muted - dark gray with purple tint */
+        --muted: 0.22 0.03 280;
+        --muted-foreground: 0.65 0.02 280;
+        
+        /* Accent - vibrant teal */
+        --accent: 0.35 0.12 180;
+        --accent-foreground: 0.95 0.01 85;
+        
+        /* Destructive - bright red */
+        --destructive: 0.60 0.25 25;
+        --destructive-foreground: 0.95 0.01 85;
+        
+        /* Borders and inputs */
+        --border: 0.25 0.03 280;
+        --input: 0.25 0.03 280;
+        --ring: 0.70 0.20 280;
+        
+        /* Chart colors */
+        --chart-1: 0.65 0.20 250;
+        --chart-2: 0.60 0.15 180;
+        --chart-3: 0.75 0.20 145;
+        --chart-4: 0.70 0.18 85;
+        --chart-5: 0.65 0.25 25;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+}
+
+@layer utilities {
+    .text-tuning-flat {
+        color: oklch(var(--tuning-flat));
+    }
+    
+    .text-tuning-intune {
+        color: oklch(var(--tuning-intune));
+    }
+    
+    .text-tuning-sharp {
+        color: oklch(var(--tuning-sharp));
+    }
+}

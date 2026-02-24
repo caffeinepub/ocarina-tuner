@@ -1,0 +1,108 @@
+{
+  "kind": "build_request",
+  "title": "Add auto-detect key, octave completion tracking, and sound/visual notifications",
+  "projectName": "Ocarina Tuner",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-5",
+      "text": "Remove the manual key signature selection UI (KeySelector component) from the tuner interface and implement automatic key detection that sets the key based on the first note played after recording starts",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "1 Auto only",
+          "Auto-detect key only - Remove the manual key selection menu and automatically detect the key from the first note played when recording starts"
+        ]
+      },
+      "acceptanceCriteria": [
+        "KeySelector component is no longer rendered in TunerLayout",
+        "useKeySignature hook automatically updates selected key based on the first detected note with sufficient confidence",
+        "Key detection triggers only once when recording starts and remains locked until recording stops",
+        "The detected key is visually displayed to the user in the tuner interface"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement octave completion tracking that monitors when the user successfully plays each note in the detected key's diatonic scale in tune, marking progress toward completing the full octave",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "yes and when it reaches each note in the octave with the same note in next scale showing a completed tunning",
+          "Track when you successfully play each note in the detected key's scale in tune, and show completion when you hit the same note in the next octave (completing the full scale)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Track which notes in the current key's scale have been played in tune (within acceptable cents deviation threshold)",
+        "A note is marked as successfully tuned when held in tune for a minimum duration",
+        "Progress persists throughout the recording session",
+        "Completion is achieved when all notes in the scale are played in tune, including the octave note",
+        "Progress resets when recording stops or a new key is detected"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Display visual feedback showing which notes in the current scale have been successfully tuned and which remain, with clear indication of overall progress toward octave completion",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "sound and visual",
+          "Provide both audio feedback and visual alerts when octave milestones are reached"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Visual indicator shows all notes in the detected key's scale",
+        "Successfully tuned notes are visually distinguished from untuned notes",
+        "Current progress percentage or fraction is displayed",
+        "Visual updates occur in real-time as notes are tuned",
+        "Completion state is clearly indicated when octave is achieved"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Play a celebratory sound effect and display a visual notification when the user successfully completes tuning all notes in the octave",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "sound and visual",
+          "Provide both audio feedback and visual alerts when octave milestones are reached"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Audio feedback plays immediately when octave completion is achieved",
+        "Visual notification appears simultaneously with audio feedback",
+        "Notification is distinct and celebratory in nature",
+        "Audio does not interfere with continued tuning or microphone input",
+        "User can dismiss or acknowledge the notification"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify frontend/src/hooks/useInternetIdentity.ts or frontend/src/hooks/useActor.ts",
+    "Do not modify frontend/src/main.tsx",
+    "Do not modify frontend/src/components/ui components",
+    "Maintain compatibility with existing usePitchDetection and useAudioInput hooks",
+    "Preserve the existing tuning gauge and frequency display components"
+  ],
+  "nonGoals": [
+    "Adding backend persistence for tuning sessions",
+    "Supporting instruments other than 4-hole ocarinas",
+    "Recording or playback of tuning sessions",
+    "Multi-user features or social sharing"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

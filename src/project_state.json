@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Ocarina tuner app for 4-hole ocarinas - auto-detects key from first note played, displays tuning with gauge and Hz readings, tracks scale completion and notifies when all notes in octave are played in tune",
+  "architectural_notes": [
+    "Auto-key detection replaces manual key selection menu",
+    "Octave completion tracking requires note history and pitch accuracy validation"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-audio-input-through-the-device-s-microphone-to-capture-ocarina-notes-in-real-time",
+      "title": "Implement audio input through the device's microphone to capture ocarina notes in real-time",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-tuning-information-with-both-a-visual-gauge-showing-sharp-flat-deviation-and-numerical-frequency-readings-in-hz",
+      "title": "Display tuning information with both a visual gauge showing sharp/flat deviation and numerical frequency readings in Hz",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-a-key-signature-selection-menu-allowing-users-to-choose-different-key-notes-c-g-f-etc-for-4-hole-ocarina-tuning",
+      "title": "Provide a key signature selection menu allowing users to choose different key notes (C, G, F, etc.) for 4-hole ocarina tuning",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-creative-visual-theme-with-a-distinctive-color-palette-typography-and-layout-that-complements-a-musical-tuning-application",
+      "title": "Design a creative visual theme with a distinctive color palette, typography, and layout that complements a musical tuning application",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-manual-key-signature-selection-ui-keyselector-component-from-the-tuner-interface-and-implement-automatic-key-detection-that-sets-the-key-based-on-the-first-note-played-after-recording-starts",
+      "title": "Remove the manual key signature selection UI (KeySelector component) from the tuner interface and implement automatic key detection that sets the key based on the first note played after recording starts",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-octave-completion-tracking-that-monitors-when-the-user-successfully-plays-each-note-in-the-detected-key-s-diatonic-scale-in-tune-marking-progress-toward-completing-the-full-octave",
+      "title": "Implement octave completion tracking that monitors when the user successfully plays each note in the detected key's diatonic scale in tune, marking progress toward completing the full octave",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-visual-feedback-showing-which-notes-in-the-current-scale-have-been-successfully-tuned-and-which-remain-with-clear-indication-of-overall-progress-toward-octave-completion",
+      "title": "Display visual feedback showing which notes in the current scale have been successfully tuned and which remain, with clear indication of overall progress toward octave completion",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-play-a-celebratory-sound-effect-and-display-a-visual-notification-when-the-user-successfully-completes-tuning-all-notes-in-the-octave",
+      "title": "Play a celebratory sound effect and display a visual notification when the user successfully completes tuning all notes in the octave",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Audio input via microphone to detect ocarina notes",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Visual tuning display with gauge showing sharp/flat and Hz frequency readings",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Auto-detect key from first note played when recording starts (remove manual key selection)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Track each note in detected key's scale and show completion notification (sound + visual) when octave is completed in tune",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Ocarina Tuner",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

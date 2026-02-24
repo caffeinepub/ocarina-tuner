@@ -1,0 +1,83 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-remove-the-manual-key-signature-selection-ui-keyselector-component-from-the-tuner-interface-and-implement-automatic-key-detection-that-sets-the-key-based-on-the-first-note-played-after-recording-starts",
+      "featureTitle": "Remove the manual key signature selection UI (KeySelector component) from the tuner interface and implement automatic key detection that sets the key based on the first note played after recording starts",
+      "files": [
+        "frontend/src/components/FrequencyDisplay.tsx",
+        "frontend/src/components/TunerLayout.tsx",
+        "frontend/src/hooks/useKeySignature.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-octave-completion-tracking-that-monitors-when-the-user-successfully-plays-each-note-in-the-detected-key-s-diatonic-scale-in-tune-marking-progress-toward-completing-the-full-octave",
+      "featureTitle": "Implement octave completion tracking that monitors when the user successfully plays each note in the detected key's diatonic scale in tune, marking progress toward completing the full octave",
+      "files": [
+        "frontend/src/hooks/useOctaveProgress.ts",
+        "frontend/src/utils/ocarinaTuning.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-display-visual-feedback-showing-which-notes-in-the-current-scale-have-been-successfully-tuned-and-which-remain-with-clear-indication-of-overall-progress-toward-octave-completion",
+      "featureTitle": "Display visual feedback showing which notes in the current scale have been successfully tuned and which remain, with clear indication of overall progress toward octave completion",
+      "files": [
+        "frontend/src/components/OctaveProgressDisplay.tsx",
+        "frontend/src/components/TunerLayout.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-play-a-celebratory-sound-effect-and-display-a-visual-notification-when-the-user-successfully-completes-tuning-all-notes-in-the-octave",
+      "featureTitle": "Play a celebratory sound effect and display a visual notification when the user successfully completes tuning all notes in the octave",
+      "files": [
+        "frontend/src/components/TunerLayout.tsx",
+        "frontend/src/hooks/useOctaveProgress.ts",
+        "frontend/src/utils/celebrationSound.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

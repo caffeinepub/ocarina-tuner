@@ -1,0 +1,19 @@
+{
+  "frontend/src/App.tsx": "Main application component that wraps the tuner layout with ThemeProvider and Toaster for notifications.",
+  "frontend/src/components/TunerLayout.tsx": "Main tuner layout orchestrating auto-key detection, octave progress tracking, celebration sound/toast on completion, and complete tuner interface without manual key selector.",
+  "frontend/src/components/TuningGauge.tsx": "Canvas-based visual gauge component that displays a semicircular meter with colored zones (flat/in-tune/sharp) and an animated needle showing real-time pitch deviation in cents.",
+  "frontend/src/components/FrequencyDisplay.tsx": "Component displaying detected note, frequency, deviation, and tuning status with auto-detected key information and detection state feedback.",
+  "frontend/src/components/KeySelector.tsx": "Dropdown selector component for choosing ocarina key signatures (C, G, D, F, etc.) using shadcn Select component.",
+  "frontend/src/hooks/useAudioInput.ts": "React hook managing Web Audio API microphone access, audio context creation, and analyser node setup for real-time audio input.",
+  "frontend/src/hooks/usePitchDetection.ts": "React hook implementing real-time pitch detection using autocorrelation algorithm, returning frequency, note name, cents deviation, and confidence level.",
+  "frontend/src/hooks/useKeySignature.ts": "React hook that automatically detects and locks the key signature based on the first confident note played, resetting when recording stops.",
+  "frontend/src/hooks/useQueries.ts": "Empty file as all functionality is client-side; no backend queries needed for the tuner.",
+  "frontend/src/utils/audioProcessing.ts": "Autocorrelation-based pitch detection algorithm implementation with RMS signal detection and parabolic interpolation for accurate frequency estimation.",
+  "frontend/src/utils/tuningCalculations.ts": "Utility functions for converting frequencies to musical notes, calculating target frequencies based on A4=440Hz, and computing cents deviation from target pitch.",
+  "frontend/src/utils/ocarinaTuning.ts": "Ocarina tuning utilities including key detection, scale generation, note normalization, and octave sequence helpers for tracking progress.",
+  "frontend/src/index.css": "Global styles with custom OKLCH color system featuring musical tuning colors (flat/in-tune/sharp), warm purple-based theme for both light and dark modes.",
+  "frontend/tailwind.config.js": "Extended Tailwind configuration with custom tuning state colors, typography optimized for frequency display, and musical theme design tokens.",
+  "frontend/src/hooks/useOctaveProgress.ts": "React hook that tracks octave completion progress by monitoring which scale notes have been held in tune for 500ms, calculating progress percentage, and triggering completion events.",
+  "frontend/src/utils/celebrationSound.ts": "Web Audio API utility that generates and plays an ascending major chord progression (C5-E5-G5-C6) as a celebratory sound effect.",
+  "frontend/src/components/OctaveProgressDisplay.tsx": "Visual component displaying octave progress with a progress bar and grid of scale notes, showing completed notes with checkmarks and in-tune color."
+}

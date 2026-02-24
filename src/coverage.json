@@ -1,0 +1,89 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-24T08:05:27.372Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 4,
+    "implemented": 4,
+    "items": [
+      {
+        "id": "REQ-5",
+        "summary": "Remove the manual key signature selection UI (KeySelector component) from the tuner interface and implement automatic key detection that sets the key based on the first note played after recording starts",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useKeySignature.ts",
+          "frontend/src/components/TunerLayout.tsx",
+          "frontend/src/components/FrequencyDisplay.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useKeySignature.ts",
+          "frontend/src/components/TunerLayout.tsx",
+          "frontend/src/components/FrequencyDisplay.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Implement octave completion tracking that monitors when the user successfully plays each note in the detected key's diatonic scale in tune, marking progress toward completing the full octave",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useOctaveProgress.ts",
+          "frontend/src/utils/ocarinaTuning.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useOctaveProgress.ts",
+          "frontend/src/utils/ocarinaTuning.ts"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Display visual feedback showing which notes in the current scale have been successfully tuned and which remain, with clear indication of overall progress toward octave completion",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/OctaveProgressDisplay.tsx",
+          "frontend/src/components/TunerLayout.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/OctaveProgressDisplay.tsx",
+          "frontend/src/components/TunerLayout.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Play a celebratory sound effect and display a visual notification when the user successfully completes tuning all notes in the octave",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useOctaveProgress.ts",
+          "frontend/src/utils/celebrationSound.ts",
+          "frontend/src/components/TunerLayout.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useOctaveProgress.ts",
+          "frontend/src/utils/celebrationSound.ts",
+          "frontend/src/components/TunerLayout.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/components/FrequencyDisplay.tsx",
+    "frontend/src/components/OctaveProgressDisplay.tsx",
+    "frontend/src/components/TunerLayout.tsx",
+    "frontend/src/hooks/useKeySignature.ts",
+    "frontend/src/hooks/useOctaveProgress.ts",
+    "frontend/src/utils/celebrationSound.ts",
+    "frontend/src/utils/ocarinaTuning.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add auto-detect key, octave completion tracking, and sound/visual notifications",
+  "requirements": [
+    {
+      "id": "REQ-5",
+      "summary": "Remove manual key selection UI and implement automatic key detection based on first note played",
+      "acceptanceCriteria": [
+        "KeySelector component is no longer rendered in TunerLayout",
+        "useKeySignature hook automatically updates selected key based on the first detected note with sufficient confidence",
+        "Key detection triggers only once when recording starts and remains locked until recording stops",
+        "The detected key is visually displayed to the user in the tuner interface"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useKeySignature.ts",
+          "operation": "modify",
+          "description": "Add automatic key detection logic that listens to the first detected note with sufficient confidence (>0.9) after recording starts, determines the most likely key signature from that note, locks the key for the session, and resets when recording stops"
+        },
+        {
+          "path": "frontend/src/components/TunerLayout.tsx",
+          "operation": "modify",
+          "description": "Remove the KeySelector component from the rendered layout while keeping the key signature state management, ensuring the auto-detected key is passed to FrequencyDisplay for visual feedback"
+        },
+        {
+          "path": "frontend/src/components/FrequencyDisplay.tsx",
+          "operation": "modify",
+          "description": "Update the key display area to show 'Auto-detected: [key]' or 'Detecting key...' status message instead of the manual selector, providing clear feedback about the automatic detection state"
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement octave completion tracking for successfully tuned notes in the detected key's scale",
+      "acceptanceCriteria": [
+        "Track which notes in the current key's scale have been played in tune (within acceptable cents deviation threshold)",
+        "A note is marked as successfully tuned when held in tune for a minimum duration",
+        "Progress persists throughout the recording session",
+        "Completion is achieved when all notes in the scale are played in tune, including the octave note",
+        "Progress resets when recording stops or a new key is detected"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useOctaveProgress.ts",
+          "operation": "create",
+          "description": "Create a new hook that tracks octave completion progress by monitoring detected notes against the current key's diatonic scale, marking notes as successfully tuned when they are within ±10 cents for at least 500ms, maintaining a Set of completed notes, calculating completion percentage, and resetting state when recording stops or key changes"
+        },
+        {
+          "path": "frontend/src/utils/ocarinaTuning.ts",
+          "operation": "modify",
+          "description": "Add helper functions to determine if a detected note belongs to a key's diatonic scale, normalize note names for comparison (ignoring octave), and generate the full octave note sequence including the completing octave note"
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Display visual feedback showing scale progress and completion status",
+      "acceptanceCriteria": [
+        "Visual indicator shows all notes in the detected key's scale",
+        "Successfully tuned notes are visually distinguished from untuned notes",
+        "Current progress percentage or fraction is displayed",
+        "Visual updates occur in real-time as notes are tuned",
+        "Completion state is clearly indicated when octave is achieved"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/OctaveProgressDisplay.tsx",
+          "operation": "create",
+          "description": "Create a new component that renders the octave progress tracker showing all scale notes in a horizontal or circular layout, visually distinguishing completed notes (using tuning-intune color) from pending notes (using muted color), displaying a progress fraction (e.g., '5/8 notes') and percentage bar, and showing a completion badge when all notes are tuned"
+        },
+        {
+          "path": "frontend/src/components/TunerLayout.tsx",
+          "operation": "modify",
+          "description": "Wire the new OctaveProgressDisplay component into the layout between the TuningGauge and FrequencyDisplay sections, passing octave progress state from useOctaveProgress hook and ensuring it only displays when a key is detected and recording is active"
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Play celebratory sound and show visual notification when octave completion is achieved",
+      "acceptanceCriteria": [
+        "Audio feedback plays immediately when octave completion is achieved",
+        "Visual notification appears simultaneously with audio feedback",
+        "Notification is distinct and celebratory in nature",
+        "Audio does not interfere with continued tuning or microphone input",
+        "User can dismiss or acknowledge the notification"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useOctaveProgress.ts",
+          "operation": "modify",
+          "description": "Add completion detection logic that triggers when the last required note is successfully tuned, exposing a completion event that fires once per session to prevent repeated notifications, and including a completion timestamp for tracking"
+        },
+        {
+          "path": "frontend/src/utils/celebrationSound.ts",
+          "operation": "create",
+          "description": "Create a utility module that generates and plays a short celebratory musical sound effect using the Web Audio API (e.g., ascending major chord or chime progression), ensuring the audio plays on a separate audio context from the microphone input to avoid interference, and providing error handling for audio playback failures"
+        },
+        {
+          "path": "frontend/src/components/TunerLayout.tsx",
+          "operation": "modify",
+          "description": "Add useEffect that listens for octave completion events from useOctaveProgress, triggers the celebrationSound utility to play audio feedback, and displays a toast notification using the existing Toaster with a celebratory message like 'Octave Complete! Well done!' with success styling"
+        }
+      ]
+    }
+  ]
+}
